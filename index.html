@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio de Evelyn Carolina Castro López: diseño digital, identidad visual y desarrollo web.">
+  <title>Evelyn Castro | Diseño + desarrollo</title>
+  <style>
+    :root {
+      --navy: #15161a;
+      --navy-2: #25282e;
+      --teal: #3f8fb4;
+      --teal-soft: #e8f4fa;
+      --blue: #bee1f3;
+      --gold: #efb39a;
+      --cream: #f6f2ec;
+      --white: #ffffff;
+      --ink: #1b1d22;
+      --muted: #666c73;
+      --line: #d9dde1;
+      --shadow: 0 14px 32px rgba(21, 22, 26, .10);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 200;
+      padding: 10px 14px;
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 8px;
+    }
+    .skip-link:focus { left: 8px; }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(246, 242, 236, .94);
+      border-bottom: 1px solid rgba(21, 22, 26, .12);
+    }
+    nav {
+      width: min(1120px, calc(100% - 36px));
+      margin: auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      text-decoration: none;
+      font-weight: 850;
+      letter-spacing: -.03em;
+      color: var(--navy);
+      font-size: 1.08rem;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--teal); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      color: var(--navy-2);
+      text-decoration: none;
+      font-size: .94rem;
+      font-weight: 700;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--teal); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      color: var(--white);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+    .hero::before {
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(190, 225, 243, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(190, 225, 243, .07) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+    .hero::after {
+      width: 340px;
+      height: 170px;
+      right: -80px;
+      bottom: -90px;
+      border: 2px solid rgba(239, 179, 154, .42);
+      transform: rotate(-8deg);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 36px));
+      margin: auto;
+      padding: 105px 0 110px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, .7fr);
+      align-items: center;
+      gap: 70px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--blue);
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .78rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--gold);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.9rem, 8vw, 6.2rem);
+      line-height: .95;
+      letter-spacing: -.065em;
+      max-width: 850px;
+    }
+    .hero h1 span { color: var(--blue); }
+    .hero-copy {
+      max-width: 690px;
+      margin: 28px 0 0;
+      color: #d7e3e9;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--blue); color: var(--navy); }
+    .btn-primary:hover { background: #d7eef9; }
+    .btn-secondary { border-color: rgba(255, 255, 255, .42); color: var(--white); }
+    .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+    .hero-card {
+      border: 1px solid rgba(255,255,255,.14);
+      position: relative;
+      border-radius: 18px;
+      padding: 54px 28px 28px;
+      background: #1c1e23;
+      box-shadow: 16px 16px 0 rgba(190, 225, 243, .14);
+    }
+    .hero-card::before {
+      content: "●  ●  ●";
+      position: absolute;
+      top: 17px;
+      left: 22px;
+      color: var(--blue);
+      font-size: .7rem;
+      letter-spacing: .35rem;
+    }
+    .hero-card strong { display: block; font-size: 1.75rem; line-height: 1.1; color: var(--white); }
+    .hero-card p { margin: 10px 0 22px; color: #d7e3e9; }
+    .hero-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .hero-card li { display: flex; align-items: center; gap: 10px; font-weight: 720; }
+    .hero-card li::before { content: "/"; color: var(--gold); font-weight: 900; }
+
+    main section { padding: 96px 0; }
+    .container { width: min(1120px, calc(100% - 36px)); margin: auto; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 42px;
+    }
+    .section-head h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.03;
+      letter-spacing: -.055em;
+    }
+    .section-head p { max-width: 540px; margin: 0; color: var(--muted); }
+
+    .about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: start; }
+    .about-copy p { font-size: 1.08rem; color: #415663; margin: 0 0 18px; }
+    .about-copy strong { color: var(--navy); }
+    .toolbox {
+      border-radius: var(--radius);
+      padding: 32px;
+      background: var(--teal-soft);
+      border: 1px solid #c8dfe9;
+    }
+    .toolbox h3 { margin: 0 0 18px; color: var(--navy); font-size: 1.15rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      padding: 9px 13px;
+      border-radius: 7px;
+      background: var(--white);
+      color: var(--navy-2);
+      font-weight: 780;
+      font-size: .9rem;
+      box-shadow: 0 4px 14px rgba(13,34,53,.07);
+    }
+
+    .projects { background: var(--cream); }
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+    .project:last-child { margin-bottom: 0; }
+    .project:nth-child(even) { grid-template-columns: 1.18fr 1fr; }
+    .project:nth-child(even) .project-copy { order: 2; }
+    .project:nth-child(even) .visual { order: 1; }
+    .tag {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #347998;
+      font-size: .78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+    }
+    .project h3 { margin: 0; color: var(--navy); font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -.04em; }
+    .project-copy p { color: var(--muted); margin: 18px 0 0; }
+    .project-details { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+    .project-details li { color: #405866; font-size: .95rem; }
+    .project-details strong { color: var(--navy); }
+
+    .visual {
+      min-width: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 1px;
+      background: var(--line);
+    }
+    .visual-grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .visual-grid .art { min-height: 330px; }
+    .visual-grid.three .art { min-height: 360px; }
+    .art {
+      appearance: none;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      background: var(--white);
+      cursor: zoom-in;
+      overflow: hidden;
+      position: relative;
+    }
+    .art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform .35s ease;
+    }
+    .art:hover img, .art:focus-visible img { transform: scale(1.025); }
+    .art:focus-visible { outline: 4px solid var(--teal); outline-offset: -4px; }
+    .logo-stage { min-height: 430px; padding: 42px; display: grid; place-items: center; background: var(--white); }
+    .logo-stage img { max-height: 350px; object-fit: contain; }
+    .logo-stage.dark { background: #060606; }
+
+    .process { background: var(--navy); color: var(--white); }
+    .process .section-head h2 { color: var(--white); }
+    .process .section-head p { color: #c8d7df; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step { border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 25px; background: rgba(255,255,255,.05); }
+    .step span { display: block; color: var(--gold); font-weight: 900; font-size: .85rem; }
+    .step h3 { margin: 12px 0 8px; font-size: 1.1rem; }
+    .step p { margin: 0; color: #c8d7df; font-size: .92rem; }
+
+    .contact { background: var(--white); }
+    .contact-card {
+      padding: clamp(30px, 6vw, 70px);
+      border-radius: 30px;
+      position: relative;
+      overflow: hidden;
+      background: var(--teal-soft);
+      border: 1px solid #c8dfe9;
+      text-align: center;
+    }
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      right: -55px;
+      bottom: -65px;
+      border: 18px solid rgba(239, 179, 154, .68);
+      transform: rotate(18deg);
+    }
+    .contact-card h2 { margin: 0; color: var(--navy); font-size: clamp(2.1rem, 6vw, 4.2rem); line-height: 1; letter-spacing: -.06em; }
+    .contact-card p { max-width: 690px; margin: 22px auto 0; color: #48606d; }
+    .contact-card .actions { justify-content: center; }
+    .contact-card .btn-secondary { color: var(--navy); border-color: #94a9b4; }
+    .contact-card .btn-secondary:hover { background: rgba(255,255,255,.6); border-color: var(--navy); }
+
+    footer { padding: 28px 0; background: var(--navy); color: #c8d7df; }
+    .footer-inner { width: min(1120px, calc(100% - 36px)); margin: auto; display: flex; justify-content: space-between; gap: 20px; font-size: .9rem; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(3, 13, 20, .93);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(1100px, 94vw); max-height: 88vh; object-fit: contain; border-radius: 12px; box-shadow: 0 30px 90px rgba(0,0,0,.5); }
+    .lightbox button {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 50%;
+      color: white;
+      background: rgba(255,255,255,.08);
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner, .about-grid, .project, .project:nth-child(even) { grid-template-columns: 1fr; }
+      .hero-inner { padding: 82px 0; gap: 40px; }
+      .hero-card { max-width: 520px; }
+      .project, .project:nth-child(even) { gap: 28px; margin-bottom: 68px; }
+      .project:nth-child(even) .project-copy, .project:nth-child(even) .visual { order: initial; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .section-head { display: block; }
+      .section-head p { margin-top: 16px; }
+    }
+    @media (max-width: 650px) {
+      nav { min-height: 64px; }
+      .brand span { display: none; }
+      .nav-links a:not(.contact-nav) { display: none; }
+      main section { padding: 72px 0; }
+      h1 { font-size: clamp(2.75rem, 15vw, 4.5rem); }
+      .visual-grid, .visual-grid.three { grid-template-columns: 1fr; }
+      .visual-grid .art, .visual-grid.three .art { min-height: 430px; }
+      .logo-stage { min-height: 350px; padding: 28px; }
+      .steps { grid-template-columns: 1fr; }
+      .footer-inner { display: block; text-align: center; }
+      .footer-inner span { display: block; margin-top: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="nav-wrap">
+    <nav aria-label="Navegación principal">
+      <a class="brand" href="#inicio">Evelyn Castro <span>/ diseño + código</span></a>
+      <div class="nav-links">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a class="contact-nav" href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </div>
+
+  <header class="hero" id="inicio">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">Diseñadora digital + desarrolladora</p>
+        <h1>Evelyn Carolina <span>Castro López</span></h1>
+        <p class="hero-copy">Uno diseño y tecnología para convertir ideas en identidades visuales, contenido digital y experiencias web claras, atractivas y funcionales.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+          <a class="btn btn-secondary" href="mailto:evelyncastroel711360@gmail.com">Escribirme</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Resumen del perfil profesional">
+        <strong>Diseño que también funciona.</strong>
+        <p>Creatividad visual con una base sólida en informática y desarrollo web.</p>
+        <ul>
+          <li>Identidad visual</li>
+          <li>Contenido digital</li>
+          <li>Desarrollo web</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="about" id="sobre-mi">
+      <div class="container">
+        <div class="section-head">
+          <h2>Entre lo visual y lo funcional</h2>
+          <p>Diseño para comunicar y desarrollo para convertir las ideas en experiencias que las personas pueden usar.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>Soy <strong>Evelyn</strong>, estudiante de cuarto año de la Licenciatura en Informática y diseñadora digital freelance en Guatemala.</p>
+            <p>Mi perfil combina dos áreas que se complementan: el diseño me permite construir una comunicación visual atractiva y la informática me ayuda a pensar en estructura, funcionalidad y experiencia de usuario.</p>
+          </div>
+          <div class="toolbox">
+            <h3>Diseño y tecnología</h3>
+            <div class="chips" aria-label="Herramientas y habilidades">
+              <span class="chip">Figma</span>
+              <span class="chip">Canva</span>
+              <span class="chip">Affinity</span>
+              <span class="chip">HTML y CSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Identidad visual</span>
+              <span class="chip">Diseño para redes</span>
+              <span class="chip">Diseño web</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="proyectos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Proyectos seleccionados</h2>
+          <p>Identidades y piezas digitales desarrolladas para públicos y necesidades diferentes.</p>
+        </div>
+
+        <article class="project">
+          <div class="project-copy">
+            <span class="tag">Identidad visual · Comunidad tecnológica</span>
+            <h3>K’ak’b’e.lab</h3>
+            <p>Identidad para una iniciativa de mujeres estudiantes de tecnología. El símbolo integra referencias textiles y conexiones digitales para representar comunidad, aprendizaje y oportunidades.</p>
+            <ul class="project-details">
+              <li><strong>Aporte:</strong> concepto visual, logotipo y aplicación digital.</li>
+              <li><strong>Herramientas:</strong> Figma y Canva.</li>
+            </ul>
+          </div>
+          <div class="visual">
+            <button class="art logo-stage" data-full="assets/logo-kakbe.webp" aria-label="Ampliar logotipo de K’ak’b’e.lab">
+              <img src="assets/logo-kakbe.webp" alt="Logotipo de K’ak’b’e.lab con inspiración textil y conexiones tecnológicas">
+            </button>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-copy">
+            <span class="tag">Identidad y publicidad gastronómica</span>
+            <h3>Tienda y Restaurante Génesis</h3>
+            <p>Desarrollo visual para un restaurante latino: logotipo, línea gráfica y contenido promocional para nuevos platillos. El quetzal aporta una referencia cultural reconocible y los colores buscan una presencia cercana y enérgica.</p>
+            <ul class="project-details">
+              <li><strong>Aporte:</strong> logotipo, publicidad de platillos y actualización de contenido.</li>
+              <li><strong>Modalidad:</strong> proyecto freelance remoto.</li>
+            </ul>
+          </div>
+          <div class="visual visual-grid">
+            <button class="art logo-stage" data-full="assets/logo-genesis.webp" aria-label="Ampliar logotipo de Tienda y Restaurante Génesis">
+              <img src="assets/logo-genesis.webp" alt="Logotipo de Tienda y Restaurante Génesis con un quetzal verde">
+            </button>
+            <button class="art" data-full="assets/aguachiles-genesis.webp" aria-label="Ampliar anuncio de aguachiles de Génesis">
+              <img src="assets/aguachiles-genesis.webp" alt="Anuncio de cuatro sabores de aguachile para Tienda y Restaurante Génesis" loading="lazy">
+            </button>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-copy">
+            <span class="tag">Marca y campaña promocional</span>
+            <h3>Joyería Fabiola</h3>
+            <p>Exploración de identidad para una joyería y creación de piezas promocionales dirigidas a graduandos. Las propuestas combinan una estética elegante con elementos gráficos asociados a diamantes y celebración.</p>
+            <ul class="project-details">
+              <li><strong>Aporte:</strong> dos rutas de logotipo y campaña gráfica.</li>
+              <li><strong>Piezas:</strong> publicaciones promocionales para redes sociales.</li>
+            </ul>
+          </div>
+          <div class="visual visual-grid">
+            <button class="art logo-stage dark" data-full="assets/logo-fabiola-dorado.webp" aria-label="Ampliar logotipo dorado de Joyería Fabiola">
+              <img src="assets/logo-fabiola-dorado.webp" alt="Propuesta de logotipo dorado de Joyería Fabiola" loading="lazy">
+            </button>
+            <button class="art logo-stage dark" data-full="assets/logo-fabiola-monograma.webp" aria-label="Ampliar monograma de Joyería Fabiola">
+              <img src="assets/logo-fabiola-monograma.webp" alt="Propuesta de monograma blanco de Joyería Fabiola" loading="lazy">
+            </button>
+            <button class="art" data-full="assets/graduandos-1.webp" aria-label="Ampliar primer anuncio para graduandos">
+              <img src="assets/graduandos-1.webp" alt="Anuncio de promoción de anillos para graduandos" loading="lazy">
+            </button>
+            <button class="art" data-full="assets/graduandos-2.webp" aria-label="Ampliar segundo anuncio para graduandos">
+              <img src="assets/graduandos-2.webp" alt="Segundo anuncio de promoción de anillos para graduandos" loading="lazy">
+            </button>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-copy">
+            <span class="tag">Diseño editorial gastronómico</span>
+            <h3>Camarones Dorados · Sucursal Chajabal</h3>
+            <p>Creación completa de un menú de dos páginas, desde la estructura y selección visual hasta la organización de platillos, fotografías, precios, categorías y elementos decorativos.</p>
+            <ul class="project-details">
+              <li><strong>Aporte:</strong> concepto, composición, organización de contenido y diseño final.</li>
+              <li><strong>Formato:</strong> menú digital de dos páginas.</li>
+            </ul>
+          </div>
+          <div class="visual visual-grid">
+            <button class="art" data-full="assets/menu-naranja-1.webp" aria-label="Ampliar primera página del menú de Camarones Dorados">
+              <img src="assets/menu-naranja-1.webp" alt="Primera página del menú naranja de Camarones Dorados" loading="lazy">
+            </button>
+            <button class="art" data-full="assets/menu-naranja-2.webp" aria-label="Ampliar segunda página del menú de Camarones Dorados">
+              <img src="assets/menu-naranja-2.webp" alt="Segunda página del menú naranja de Camarones Dorados" loading="lazy">
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="container">
+        <div class="section-head">
+          <h2>Mi forma de trabajar</h2>
+          <p>Un proceso sencillo que permite avanzar con claridad y adaptar cada pieza a las necesidades reales del proyecto.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span>01</span><h3>Escuchar</h3><p>Comprender la idea, el público y el objetivo.</p></div>
+          <div class="step"><span>02</span><h3>Organizar</h3><p>Definir contenido, estilo y prioridades visuales.</p></div>
+          <div class="step"><span>03</span><h3>Diseñar</h3><p>Crear propuestas y preparar aplicaciones.</p></div>
+          <div class="step"><span>04</span><h3>Ajustar</h3><p>Incorporar comentarios y entregar archivos finales.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="container">
+        <div class="contact-card">
+          <h2>¿Trabajamos juntas?</h2>
+          <p>Estoy disponible para colaborar en proyectos de identidad visual, contenido digital y desarrollo web para emprendimientos.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:evelyncastroel711360@gmail.com">Enviar correo</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/evelyn-carolina-castro-l%C3%B3pez-8b761722b/" target="_blank" rel="noreferrer">Ver LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>Evelyn Carolina Castro López</strong>
+      <span>Santa Cruz del Quiché, Guatemala · <span id="year"></span></span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del diseño">
+    <button type="button" aria-label="Cerrar vista ampliada">×</button>
+    <img src="" alt="">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = lightbox.querySelector('img');
+    const closeButton = lightbox.querySelector('button');
+    let lastTrigger = null;
+
+    document.querySelectorAll('[data-full]').forEach((item) => {
+      item.addEventListener('click', () => {
+        lastTrigger = item;
+        lightboxImage.src = item.dataset.full;
+        lightboxImage.alt = item.querySelector('img').alt;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImage.src = '';
+      document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    closeButton.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
