@@ -689,6 +689,98 @@
       .visual-item { min-height: 410px; }
       .project-visual > img { width: 88%; padding: 0; }
     }
+    .about-side {
+  grid-column: 1 / 4;
+}
+
+.about-label {
+  margin: 0 0 24px;
+}
+
+.about-photo {
+  width: 100%;
+  margin: 0;
+}
+
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.about-copy {
+  grid-column: 5 / 13;
+}
+
+/* Celular y tablet */
+@media (max-width: 750px) {
+  .about-grid {
+    display: block;
+  }
+
+  .about-photo {
+    max-width: 300px;
+    margin-bottom: 42px;
+  }
+
+  .about-copy {
+    margin-top: 0;    
+  }
+  
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  column-gap: 20px;
+}
+
+/* Sobre mí queda arriba */
+.about-label {
+  grid-column: 1 / 4;
+  grid-row: 1;
+  margin: 0 0 24px;
+}
+
+/* Fotografía debajo de Sobre mí */
+.about-photo {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  margin: 0;
+}
+
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Este bloque queda centrado respecto a la fotografía */
+.about-copy {
+  grid-column: 5 / 13;
+  grid-row: 2;
+  align-self: center;
+}
+
+/* Celular */
+@media (max-width: 750px) {
+  .about-grid {
+    display: block;
+  }
+
+  .about-photo {
+    max-width: 300px;
+    margin-bottom: 42px;
+  }
+
+  .about-copy {
+    margin-top: 0;
+  }
+}
   </style>
 </head>
 <body>
@@ -791,7 +883,6 @@
             </ul>
           </div>
           <div class="project-visual quad">
-            <div class="visual-item dark"><img src="logo-fabiola-dorado.webp" alt="Logotipo dorado de Joyería Fabiola" loading="lazy"></div>
             <div class="visual-item dark"><img src="logo-fabiola-monograma.webp" alt="Monograma de Joyería Fabiola" loading="lazy"></div>
             <div class="visual-item"><img src="graduandos-2.webp" alt="Segunda promoción de anillos para graduandos" loading="lazy"></div>
           </div>
@@ -838,15 +929,32 @@
       </div>
     </section>
 
-    <section class="about" id="sobre-mi">
-      <div class="container about-grid">
-        <p class="about-label">Sobre mí</p>
-        <div class="about-copy">
-          <h2>Diseño para comunicar. Desarrollo para hacerlo funcionar.</h2>
-          <p>Soy Evelyn, estudiante de cuarto año de la Licenciatura en Informática y diseñadora digital freelance en Guatemala. Mi trabajo combina comunicación visual, estructura y tecnología para convertir ideas en soluciones útiles.</p>
-        </div>
-      </div>
-    </section>
+      
+<section class="about" id="sobre-mi">
+  <div class="container about-grid">
+
+    <p class="about-label">Sobre mí</p>
+
+    <figure class="about-photo">
+      <img
+        src="foto-evelyn.webp"
+        alt="Evelyn Castro, diseñadora digital y estudiante de Informática"
+      >
+    </figure>
+
+    <div class="about-copy">
+      <h2>Tu negocio en todas partes.</h2>
+
+      <p>
+        Soy Evelyn, estudiante de cuarto año de la Licenciatura en
+        Informática y diseñadora digital freelance en Guatemala.
+        Mi trabajo combina comunicación visual, estructura y tecnología
+        para convertir ideas en soluciones útiles.
+      </p>
+    </div>
+
+  </div>
+</section>
 
     <section class="contact" id="contacto">
       <div class="container">
