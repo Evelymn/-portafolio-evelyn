@@ -457,6 +457,211 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
+
+    /* Composición final: lectura clara y proyectos en formato contenido */
+    .site-header .container {
+      grid-template-columns: 1fr auto;
+    }
+    .header-center { display: none; }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .main-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .main-nav a:hover { color: var(--ink); }
+    .main-nav .header-link { color: var(--ink); }
+
+    .hero {
+      min-height: calc(100vh - 79px);
+      align-items: center;
+      padding: 80px 0;
+      background-image:
+        linear-gradient(rgba(232,225,212,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,225,212,.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, .62fr);
+      gap: clamp(52px, 8vw, 110px);
+      align-items: center;
+    }
+    .hero-main { min-width: 0; }
+    .hero-label {
+      margin: 0 0 24px;
+      color: var(--accent);
+    }
+    .hero-label::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      margin-right: 10px;
+      vertical-align: middle;
+      background: var(--accent);
+    }
+    .hero-label span { display: none; }
+    .hero h1 {
+      margin: 0;
+      max-width: 780px;
+      color: var(--ink);
+      font-size: clamp(4rem, 8.2vw, 7.6rem);
+      line-height: .88;
+      letter-spacing: -.075em;
+      text-transform: none;
+    }
+    .hero h1 span {
+      display: block;
+      margin: 8px 0 0;
+      color: var(--accent);
+      -webkit-text-stroke: 0;
+      text-stroke: 0;
+    }
+    .hero-copy {
+      max-width: 650px;
+      margin: 30px 0 0;
+      color: #c5c0b8;
+      font-size: clamp(1rem, 1.5vw, 1.16rem);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-button {
+      min-height: 48px;
+      padding: 0 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .8rem;
+      font-weight: 700;
+      transition: color .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .hero-button.primary { border-color: var(--accent); color: var(--background); background: var(--accent); }
+    .hero-button:hover { border-color: var(--accent); }
+    .hero-note {
+      position: relative;
+      padding: 38px 34px;
+      border: 1px solid var(--line);
+      background: #181614;
+    }
+    .hero-note::before {
+      content: "01 / PERFIL";
+      display: block;
+      margin-bottom: 34px;
+      color: var(--accent);
+      font-family: "Courier New", monospace;
+      font-size: .68rem;
+      font-weight: 700;
+    }
+    .hero-note h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+    .hero-note p { margin: 18px 0 0; color: var(--muted); font-size: .92rem; }
+    .hero-note ul { margin: 26px 0 0; padding: 0; list-style: none; }
+    .hero-note li { padding: 9px 0; border-top: 1px solid var(--line); font-size: .82rem; font-weight: 700; }
+    .hero-note li::before { content: "/"; margin-right: 10px; color: var(--accent); }
+
+    .project { padding: 100px 0; }
+    .project-index { margin-bottom: 42px; }
+    .project-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+      gap: clamp(46px, 7vw, 90px);
+      align-items: center;
+    }
+    .project.reverse .project-copy { order: 2; }
+    .project.reverse .project-visual { order: 1; }
+    .project-copy h2 {
+      margin: 0;
+      font-size: clamp(2.6rem, 5vw, 4.7rem);
+      line-height: .94;
+      letter-spacing: -.065em;
+      text-transform: none;
+    }
+    .project-intro {
+      margin: 25px 0 0;
+      color: #c4bfb7;
+      font-size: 1.02rem;
+    }
+    .project-description {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+    .project-meta {
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-family: "Courier New", monospace;
+      font-size: .72rem;
+      text-transform: uppercase;
+    }
+    .project-meta li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .project-meta strong { color: var(--ink); font-weight: 400; }
+    .project-link {
+      width: auto;
+      aspect-ratio: auto;
+      margin-top: 26px;
+      padding: 11px 14px;
+      display: inline-flex;
+      gap: 10px;
+      border: 1px solid var(--accent);
+      font-size: .76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .project-link::after { content: "↗"; }
+    .project-visual,
+    .project-visual.duo,
+    .project-visual.quad {
+      min-height: 0;
+      padding: 18px;
+      gap: 10px;
+      border: 1px solid var(--line);
+      background: #1a1815;
+    }
+    .project-visual::before,
+    .project-visual::after { display: none; }
+    .project-visual > img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      padding: 50px;
+      background: #d8d0c3;
+    }
+    .visual-item { min-height: 350px; }
+    .visual-item.light { background: #d8d0c3; }
+    .visual-item.light img,
+    .visual-item.dark img { width: 82%; height: 82%; }
+
+    @media (max-width: 880px) {
+      .hero-grid, .project-layout { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .hero-note { max-width: 560px; }
+      .project.reverse .project-copy, .project.reverse .project-visual { order: initial; }
+    }
+    @media (max-width: 620px) {
+      .main-nav a:not(.header-link) { display: none; }
+      .hero { padding: 72px 0; }
+      .hero h1 { font-size: clamp(3.5rem, 18vw, 5.3rem); }
+      .hero-note { padding: 30px 24px; }
+      .project { padding: 78px 0; }
+      .project-index span:last-child { display: none; }
+      .project-visual.duo, .project-visual.quad { grid-template-columns: 1fr; }
+      .visual-item { min-height: 410px; }
+      .project-visual > img { padding: 24px; }
+    }
   </style>
 </head>
 <body>
@@ -465,21 +670,35 @@
   <header class="site-header">
     <div class="container">
       <a class="identity" href="#inicio">Evelyn Castro</a>
-      <span class="header-center">Diseño digital + desarrollo web</span>
-      <a class="header-link" href="mailto:evelyncastroel711360@gmail.com">Contacto</a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyecto">Proyectos</a>
+        <a class="header-link" href="#contacto">Contacto</a>
+      </nav>
     </div>
   </header>
 
   <main>
     <section class="hero" id="inicio">
       <div class="container hero-grid">
-        <p class="hero-label">Portafolio seleccionado<span>Guatemala / 2026</span></p>
-        <p class="hero-copy">Diseño identidades, contenido y experiencias web para convertir ideas en sistemas visuales claros y funcionales.</p>
-        <h1>Evelyn <span>Castro</span></h1>
-        <div class="hero-footer">
-          <a class="scroll-cue" href="#proyecto">Ver proyecto</a>
-          <span>Informática · Diseño · Web</span>
+        <div class="hero-main">
+          <p class="hero-label">Diseñadora digital + desarrolladora</p>
+          <h1>Evelyn <span>Castro</span></h1>
+          <p class="hero-copy">Uno diseño y tecnología para convertir ideas en identidades visuales, contenido digital y experiencias web claras, atractivas y funcionales.</p>
+          <div class="hero-actions">
+            <a class="hero-button primary" href="#proyecto">Ver proyectos</a>
+            <a class="hero-button" href="mailto:evelyncastroel711360@gmail.com">Escribirme</a>
+          </div>
         </div>
+        <aside class="hero-note">
+          <h2>Diseño que también funciona.</h2>
+          <p>Creatividad visual con una base sólida en informática y desarrollo web.</p>
+          <ul>
+            <li>Identidad visual</li>
+            <li>Contenido digital</li>
+            <li>Desarrollo web</li>
+          </ul>
+        </aside>
       </div>
     </section>
 
@@ -487,48 +706,44 @@
       <div class="container">
         <div class="project-index"><span>Proyecto seleccionado — 01</span><span>Identidad visual / Desarrollo web</span></div>
 
-        <div class="project-heading">
-          <h2>K’ak’b’e.lab</h2>
-          <p class="project-intro">Una comunidad de mujeres estudiantes de tecnología que crea espacios de aprendizaje, colaboración y oportunidades.</p>
-        </div>
-
-        <div class="project-visual" data-label="K'AK'B'E.LAB / IDENTIDAD 01" data-year="2026">
-          <img src="logo-kakbe.webp" alt="Identidad visual de K’ak’b’e.lab">
-        </div>
-
-        <div class="project-info">
-          <p class="project-description">La identidad une referencias textiles con conexiones digitales. El sistema representa comunidad, tecnología y crecimiento sin perder su vínculo cultural.</p>
-          <ul class="project-meta">
-            <li>Rol <strong>Diseño y desarrollo</strong></li>
-            <li>Trabajo <strong>Identidad + sitio web</strong></li>
-            <li>Estado <strong>V1 finalizada / V2 en proceso</strong></li>
-          </ul>
-          <a class="project-link" href="https://k-ak-b-e-lab.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visitar sitio web de K’ak’b’e.lab">↗</a>
+        <div class="project-layout">
+          <div class="project-copy">
+            <h2>K’ak’b’e.lab</h2>
+            <p class="project-intro">Una comunidad de mujeres estudiantes de tecnología que crea espacios de aprendizaje, colaboración y oportunidades.</p>
+            <p class="project-description">La identidad une referencias textiles con conexiones digitales. El sistema representa comunidad, tecnología y crecimiento sin perder su vínculo cultural.</p>
+            <ul class="project-meta">
+              <li>Rol <strong>Diseño y desarrollo</strong></li>
+              <li>Trabajo <strong>Identidad + sitio web</strong></li>
+              <li>Estado <strong>V1 finalizada / V2 en proceso</strong></li>
+            </ul>
+            <a class="project-link" href="https://k-ak-b-e-lab.vercel.app/" target="_blank" rel="noreferrer">Visitar sitio V1</a>
+          </div>
+          <div class="project-visual">
+            <img src="logo-kakbe.webp" alt="Identidad visual de K’ak’b’e.lab">
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="project">
+    <section class="project reverse">
       <div class="container">
         <div class="project-index"><span>Proyecto seleccionado — 02</span><span>Identidad visual / Contenido digital</span></div>
 
-        <div class="project-heading">
-          <h2>Restaurante Génesis</h2>
-          <p class="project-intro">Identidad y comunicación visual para un restaurante latino en Estados Unidos.</p>
-        </div>
-
-        <div class="project-visual duo" data-label="GÉNESIS / IDENTIDAD 02" data-year="2026">
-          <div class="visual-item light"><img src="logo-genesis.webp" alt="Logotipo de Tienda y Restaurante Génesis" loading="lazy"></div>
-          <div class="visual-item"><img src="aguachiles-genesis.webp" alt="Publicidad de aguachiles para Tienda y Restaurante Génesis" loading="lazy"></div>
-        </div>
-
-        <div class="project-info">
-          <p class="project-description">La propuesta utiliza el quetzal como elemento reconocible y construye una presencia visual cercana para presentar el negocio y sus platillos.</p>
-          <ul class="project-meta">
-            <li>Rol <strong>Diseño de identidad</strong></li>
-            <li>Trabajo <strong>Logo + publicidad</strong></li>
-            <li>Modalidad <strong>Freelance remoto</strong></li>
-          </ul>
+        <div class="project-layout">
+          <div class="project-copy">
+            <h2>Restaurante Génesis</h2>
+            <p class="project-intro">Identidad y comunicación visual para un restaurante latino en Estados Unidos.</p>
+            <p class="project-description">La propuesta utiliza el quetzal como elemento reconocible y construye una presencia visual cercana para presentar el negocio y sus platillos.</p>
+            <ul class="project-meta">
+              <li>Rol <strong>Diseño de identidad</strong></li>
+              <li>Trabajo <strong>Logo + publicidad</strong></li>
+              <li>Modalidad <strong>Freelance remoto</strong></li>
+            </ul>
+          </div>
+          <div class="project-visual duo">
+            <div class="visual-item light"><img src="logo-genesis.webp" alt="Logotipo de Tienda y Restaurante Génesis" loading="lazy"></div>
+            <div class="visual-item"><img src="aguachiles-genesis.webp" alt="Publicidad de aguachiles para Tienda y Restaurante Génesis" loading="lazy"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -537,50 +752,46 @@
       <div class="container">
         <div class="project-index"><span>Proyecto seleccionado — 03</span><span>Marca / Campaña promocional</span></div>
 
-        <div class="project-heading">
-          <h2>Joyería Fabiola</h2>
-          <p class="project-intro">Exploración de identidad y piezas promocionales para una marca de joyería.</p>
-        </div>
-
-        <div class="project-visual quad" data-label="FABIOLA / SISTEMA VISUAL 03" data-year="2026">
-          <div class="visual-item dark"><img src="logo-fabiola-dorado.webp" alt="Logotipo dorado de Joyería Fabiola" loading="lazy"></div>
-          <div class="visual-item dark"><img src="logo-fabiola-monograma.webp" alt="Monograma de Joyería Fabiola" loading="lazy"></div>
-          <div class="visual-item"><img src="graduandos-1.webp" alt="Promoción de anillos para graduandos" loading="lazy"></div>
-          <div class="visual-item"><img src="graduandos-2.webp" alt="Segunda promoción de anillos para graduandos" loading="lazy"></div>
-        </div>
-
-        <div class="project-info">
-          <p class="project-description">Las propuestas combinan símbolos asociados con diamantes y celebración con una presentación gráfica pensada para promociones de graduación.</p>
-          <ul class="project-meta">
-            <li>Rol <strong>Diseño visual</strong></li>
-            <li>Trabajo <strong>Logos + campaña</strong></li>
-            <li>Aplicación <strong>Contenido para redes</strong></li>
-          </ul>
+        <div class="project-layout">
+          <div class="project-copy">
+            <h2>Joyería Fabiola</h2>
+            <p class="project-intro">Exploración de identidad y piezas promocionales para una marca de joyería.</p>
+            <p class="project-description">Las propuestas combinan símbolos asociados con diamantes y celebración con una presentación gráfica pensada para promociones de graduación.</p>
+            <ul class="project-meta">
+              <li>Rol <strong>Diseño visual</strong></li>
+              <li>Trabajo <strong>Logos + campaña</strong></li>
+              <li>Aplicación <strong>Contenido para redes</strong></li>
+            </ul>
+          </div>
+          <div class="project-visual quad">
+            <div class="visual-item dark"><img src="logo-fabiola-dorado.webp" alt="Logotipo dorado de Joyería Fabiola" loading="lazy"></div>
+            <div class="visual-item dark"><img src="logo-fabiola-monograma.webp" alt="Monograma de Joyería Fabiola" loading="lazy"></div>
+            <div class="visual-item"><img src="graduandos-1.webp" alt="Promoción de anillos para graduandos" loading="lazy"></div>
+            <div class="visual-item"><img src="graduandos-2.webp" alt="Segunda promoción de anillos para graduandos" loading="lazy"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="project">
+    <section class="project reverse">
       <div class="container">
         <div class="project-index"><span>Proyecto seleccionado — 04</span><span>Diseño editorial / Gastronomía</span></div>
 
-        <div class="project-heading">
-          <h2>Camarones Dorados</h2>
-          <p class="project-intro">Menú gastronómico para la sucursal Chajabal, desarrollado desde la estructura hasta la composición final.</p>
-        </div>
-
-        <div class="project-visual duo" data-label="CAMARONES DORADOS / MENÚ 04" data-year="2026">
-          <div class="visual-item"><img src="menu-naranja-1.webp" alt="Primera página del menú de Camarones Dorados" loading="lazy"></div>
-          <div class="visual-item"><img src="menu-naranja-2.webp" alt="Segunda página del menú de Camarones Dorados" loading="lazy"></div>
-        </div>
-
-        <div class="project-info">
-          <p class="project-description">El trabajo incluye organización de categorías, fotografías, platillos, precios y elementos decorativos dentro de un sistema de dos páginas.</p>
-          <ul class="project-meta">
-            <li>Rol <strong>Diseño editorial</strong></li>
-            <li>Trabajo <strong>Concepto + composición</strong></li>
-            <li>Formato <strong>Menú digital</strong></li>
-          </ul>
+        <div class="project-layout">
+          <div class="project-copy">
+            <h2>Camarones Dorados</h2>
+            <p class="project-intro">Menú gastronómico para la sucursal Chajabal, desarrollado desde la estructura hasta la composición final.</p>
+            <p class="project-description">El trabajo incluye organización de categorías, fotografías, platillos, precios y elementos decorativos dentro de un sistema de dos páginas.</p>
+            <ul class="project-meta">
+              <li>Rol <strong>Diseño editorial</strong></li>
+              <li>Trabajo <strong>Concepto + composición</strong></li>
+              <li>Formato <strong>Menú digital</strong></li>
+            </ul>
+          </div>
+          <div class="project-visual duo">
+            <div class="visual-item"><img src="menu-naranja-1.webp" alt="Primera página del menú de Camarones Dorados" loading="lazy"></div>
+            <div class="visual-item"><img src="menu-naranja-2.webp" alt="Segunda página del menú de Camarones Dorados" loading="lazy"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -600,7 +811,7 @@
       </div>
     </section>
 
-    <section class="about">
+    <section class="about" id="sobre-mi">
       <div class="container about-grid">
         <p class="about-label">Sobre mí</p>
         <div class="about-copy">
